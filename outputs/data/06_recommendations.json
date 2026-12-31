@@ -1,0 +1,32 @@
+{
+  "reflex_vs_fix": {
+    "softmax_reflex": {
+      "subset_accuracy": 0.06533333333333333,
+      "hamming_loss": 0.27955555555555556,
+      "micro_f1": 0.392563978754225,
+      "macro_f1": 0.11938555439595272,
+      "sample_f1": 0.3396222222222222
+    },
+    "classifier_chain": {
+      "subset_accuracy": 0.184,
+      "hamming_loss": 0.2856666666666667,
+      "micro_f1": 0.4734794183903338,
+      "macro_f1": 0.25832129202244974,
+      "sample_f1": 0.37645396825396826
+    }
+  },
+  "checklist": [
+    "Recognise multi-label: an example can carry several labels at once.",
+    "Use sigmoids per label with per-label thresholds, not softmax.",
+    "Binary relevance when labels are independent; chains when they correlate.",
+    "Avoid label powerset unless the label-set space is small.",
+    "Report the full panel; match the metric to the cost; never subset accuracy alone."
+  ],
+  "metric_guide": {
+    "hamming_loss": "per-label error rate",
+    "micro_f1": "frequent labels dominate the cost",
+    "macro_f1": "rare labels matter equally",
+    "sample_f1": "per-example partial credit",
+    "subset_accuracy": "only when the whole set must be exactly right"
+  }
+}

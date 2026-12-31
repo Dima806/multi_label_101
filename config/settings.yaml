@@ -1,0 +1,35 @@
+# Planted multi-label process: the single source of truth for the generator,
+# the models, and the arena. Everything here is seeded and reproducible.
+
+seed: 7
+
+# Dataset size and feature space.
+n_samples: 5000
+n_features: 20
+n_labels: 6
+
+# Per-label base rates (the planted prevalence of each label). Deliberately
+# imbalanced so micro-F1 and macro-F1 disagree: the first labels are frequent,
+# the last ones are rare.
+base_rates: [0.55, 0.45, 0.35, 0.25, 0.12, 0.06]
+
+# Human-readable label names (a support-ticket theme). Length must equal n_labels.
+label_names: [billing, cancellation, technical, outage, sales, feedback]
+
+# How strongly the labels depend on the features (learnable signal) versus the
+# shared latent that carries the planted label correlations. The latent is weighted
+# heavily so the correlations carry real information beyond the features, which is
+# what lets classifier chains beat binary relevance.
+feature_signal: 0.6
+label_signal: 2.8
+
+# Planted pairwise label correlations. Positive rho = the two labels travel
+# together; negative rho = they tend to exclude each other.
+correlations:
+  - {label_a: 0, label_b: 1, rho: 0.7}    # billing and cancellation travel together
+  - {label_a: 2, label_b: 3, rho: 0.6}    # technical and outage travel together
+  - {label_a: 1, label_b: 2, rho: -0.4}   # cancellation and technical exclude each other
+
+# Train/test split and the default per-label decision threshold for sigmoids.
+test_size: 0.3
+default_threshold: 0.5

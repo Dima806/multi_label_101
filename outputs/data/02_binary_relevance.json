@@ -1,0 +1,56 @@
+{
+  "label_names": [
+    "billing",
+    "cancellation",
+    "technical",
+    "outage",
+    "sales",
+    "feedback"
+  ],
+  "panel": {
+    "softmax_reflex": {
+      "subset_accuracy": 0.06533333333333333,
+      "hamming_loss": 0.27955555555555556,
+      "micro_f1": 0.392563978754225,
+      "macro_f1": 0.11938555439595272,
+      "sample_f1": 0.3396222222222222
+    },
+    "binary_relevance": {
+      "subset_accuracy": 0.12066666666666667,
+      "hamming_loss": 0.27211111111111114,
+      "micro_f1": 0.42525228819525934,
+      "macro_f1": 0.20540473302847082,
+      "sample_f1": 0.34828888888888887
+    }
+  },
+  "binary_relevance_minus_reflex": {
+    "subset_accuracy": 0.055333333333333345,
+    "hamming_loss": -0.00744444444444442,
+    "micro_f1": 0.03268830944103435,
+    "macro_f1": 0.0860191786325181,
+    "sample_f1": 0.008666666666666656
+  },
+  "share_two_plus_labels": {
+    "true": 0.602,
+    "softmax_reflex": 0.0,
+    "binary_relevance": 0.21066666666666667
+  },
+  "per_label_f1": {
+    "softmax_reflex": [
+      0.7016934433347807,
+      0.014619883040935672,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "binary_relevance": [
+      0.6563665423548215,
+      0.4389380530973451,
+      0.13183279742765272,
+      0.005291005291005291,
+      0.0,
+      0.0
+    ]
+  }
+}

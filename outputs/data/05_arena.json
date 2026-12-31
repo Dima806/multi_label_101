@@ -1,0 +1,67 @@
+{
+  "panel": {
+    "classifier_chain": {
+      "subset_accuracy": 0.184,
+      "hamming_loss": 0.2856666666666667,
+      "micro_f1": 0.4734794183903338,
+      "macro_f1": 0.25832129202244974,
+      "sample_f1": 0.37645396825396826
+    },
+    "label_powerset": {
+      "subset_accuracy": 0.18066666666666667,
+      "hamming_loss": 0.2866666666666667,
+      "micro_f1": 0.4625,
+      "macro_f1": 0.22235944357884976,
+      "sample_f1": 0.358120634920635
+    },
+    "binary_relevance": {
+      "subset_accuracy": 0.12066666666666667,
+      "hamming_loss": 0.27211111111111114,
+      "micro_f1": 0.42525228819525934,
+      "macro_f1": 0.20540473302847082,
+      "sample_f1": 0.34828888888888887
+    },
+    "softmax_reflex": {
+      "subset_accuracy": 0.06533333333333333,
+      "hamming_loss": 0.27955555555555556,
+      "micro_f1": 0.392563978754225,
+      "macro_f1": 0.11938555439595272,
+      "sample_f1": 0.3396222222222222
+    }
+  },
+  "rankings": {
+    "subset_accuracy": [
+      "classifier_chain",
+      "label_powerset",
+      "binary_relevance",
+      "softmax_reflex"
+    ],
+    "hamming_loss": [
+      "binary_relevance",
+      "softmax_reflex",
+      "classifier_chain",
+      "label_powerset"
+    ],
+    "micro_f1": [
+      "classifier_chain",
+      "label_powerset",
+      "binary_relevance",
+      "softmax_reflex"
+    ],
+    "macro_f1": [
+      "classifier_chain",
+      "label_powerset",
+      "binary_relevance",
+      "softmax_reflex"
+    ],
+    "sample_f1": [
+      "classifier_chain",
+      "label_powerset",
+      "binary_relevance",
+      "softmax_reflex"
+    ]
+  },
+  "winner_by_macro_f1": "classifier_chain",
+  "reflex_rank_by_macro_f1": 4,
+  "reflex_rank_by_hamming_loss": 2
+}

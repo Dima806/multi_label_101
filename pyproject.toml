@@ -1,0 +1,59 @@
+[project]
+name = "multi-label-101"
+version = "0.1.0"
+description = "Multi-Label 101: your labels aren't mutually exclusive and your softmax assumes they are"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.14",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "matplotlib>=3.9",
+    "plotly>=5.22",
+    "streamlit>=1.38",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.5",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+extra = [
+    "scikit-multilearn>=0.2",
+]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "ruff>=0.8",
+    "ty>=0.0.1a7",
+    "vulture>=2.11",
+    "jupyter>=1.1",
+    "ipykernel>=6.29",
+    "nbconvert>=7.16",
+    "nbclient>=0.10",
+]
+
+# This is a virtual project: uv manages the environment and dependencies but does
+# not build or install the project itself. The repo root is placed on the import
+# path by python -m (for the arena) and by pytest (see pythonpath below), so the
+# src/ package imports as src.* without an install step.
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py311"
+line-length = 99
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "N", "B", "A", "SIM", "PTH"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# The vulture whitelist references names that look unused on purpose.
+"tools/vulture_whitelist.py" = ["F821", "B018"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+pythonpath = ["."]

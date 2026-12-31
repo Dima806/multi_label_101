@@ -1,0 +1,74 @@
+{
+  "panel": {
+    "softmax_reflex": {
+      "subset_accuracy": 0.06533333333333333,
+      "hamming_loss": 0.27955555555555556,
+      "micro_f1": 0.392563978754225,
+      "macro_f1": 0.11938555439595272,
+      "sample_f1": 0.3396222222222222
+    },
+    "binary_relevance": {
+      "subset_accuracy": 0.12066666666666667,
+      "hamming_loss": 0.27211111111111114,
+      "micro_f1": 0.42525228819525934,
+      "macro_f1": 0.20540473302847082,
+      "sample_f1": 0.34828888888888887
+    },
+    "classifier_chain": {
+      "subset_accuracy": 0.184,
+      "hamming_loss": 0.2856666666666667,
+      "micro_f1": 0.4734794183903338,
+      "macro_f1": 0.25832129202244974,
+      "sample_f1": 0.37645396825396826
+    },
+    "label_powerset": {
+      "subset_accuracy": 0.18066666666666667,
+      "hamming_loss": 0.2866666666666667,
+      "micro_f1": 0.4625,
+      "macro_f1": 0.22235944357884976,
+      "sample_f1": 0.358120634920635
+    }
+  },
+  "micro_macro_gap": {
+    "softmax_reflex": 0.2731784243582723,
+    "binary_relevance": 0.21984755516678853,
+    "classifier_chain": 0.21515812636788406,
+    "label_powerset": 0.24014055642115026
+  },
+  "per_label_f1_chain": [
+    0.6563665423548215,
+    0.5466237942122186,
+    0.2402088772845953,
+    0.10672853828306264,
+    0.0,
+    0.0
+  ],
+  "test_base_rates": [
+    0.5413333333333333,
+    0.45,
+    0.35,
+    0.25066666666666665,
+    0.112,
+    0.05733333333333333
+  ],
+  "label_names": [
+    "billing",
+    "cancellation",
+    "technical",
+    "outage",
+    "sales",
+    "feedback"
+  ],
+  "ranking_by_macro_f1": [
+    "classifier_chain",
+    "label_powerset",
+    "binary_relevance",
+    "softmax_reflex"
+  ],
+  "ranking_by_hamming_loss": [
+    "binary_relevance",
+    "softmax_reflex",
+    "classifier_chain",
+    "label_powerset"
+  ]
+}
